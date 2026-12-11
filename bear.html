@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>หมีติดปีก AR</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <style>
+    body { margin: 0; font: 1rem system-ui, sans-serif; }
+    .hud { position: fixed; inset: 12px 12px auto; z-index: 3; padding: 12px 16px;
+      border-radius: 12px; color: white; background: #18243999; pointer-events: none; }
+    h1 { margin: 0 0 6px; font-size: 1.15rem; }
+    p { margin: 4px 0; }
+    a { color: #ffe28b; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <header class="hud">
+    <h1>หมีติดปีก AR</h1>
+    <p id="message" role="status" aria-live="polite">กำลังเปิดกล้อง…</p>
+    <p><a href="cards.html">ดูการ์ดเป้าหมาย</a></p>
+  </header>
+
+  <a-scene mindar-image="imageTargetSrc: assets/baer.mind; maxTrack: 1"
+           color-space="sRGB" renderer="colorManagement: true"
+           vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-assets timeout="60000">
+      <a-asset-item id="wings-model" src="assets/wings.glb"></a-asset-item>
+    </a-assets>
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+    <a-light type="ambient" intensity="0.8"></a-light>
+    <a-light type="directional" intensity="1.2" position="0.5 1 1.5"></a-light>
+
+    <a-entity id="bear-target" mindar-image-target="targetIndex: 0">
+      <a-gltf-model src="#wings-model" position="0 0.1 0.15" scale="0.6 0.6 0.6"></a-gltf-model>
+    </a-entity>
+  </a-scene>
+
+  <script>
+    const scene = document.querySelector('a-scene');
+    const target = document.querySelector('#bear-target');
+    const message = document.querySelector('#message');
+
+    target.addEventListener('targetFound', () => {
+      message.textContent = 'พบการ์ดหมีแล้ว!';
+    });
+    target.addEventListener('targetLost', () => {
+      message.textContent = 'ส่องการ์ดหมีเพื่อแสดงโมเดล';
+    });
+    scene.addEventListener('arReady', () => {
+      message.textContent = 'ส่องการ์ดหมีเพื่อแสดงโมเดล';
+    });
+    scene.addEventListener('arError', () => {
+      message.textContent = 'เปิด AR ไม่ได้ · ตรวจสิทธิ์กล้องและพาธไฟล์ .mind';
+    });
+    if (!window.isSecureContext) {
+      message.textContent = 'เปิดผ่านลิงก์ HTTPS ของ GitHub Pages เพื่อใช้กล้อง';
+    }
+  </script>
+</body>
+</html>
