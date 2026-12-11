@@ -22,7 +22,7 @@ function shouldPowerCat() {
 function render() {
   // หน้าเดโม (?demo) ใช้เงื่อนไขที่เตรียมไว้ URL ปกติเรียก shouldPowerCat() ที่นิสิตเติม
   const nextPowered = demoMode ? state.catSeen && state.itemSeen : shouldPowerCat();
-  const nextShaking = !nextPowered && state.catSeen && state.bearSeen;
+  const nextShaking = state.catSeen && state.bearSeen;
   catStatus.textContent = state.catSeen ? 'พบแล้ว' : 'ยังไม่พบ';
   itemStatus.textContent = state.itemSeen ? 'พบแล้ว' : 'ยังไม่พบ';
   bearStatus.textContent = state.bearSeen ? 'พบแล้ว' : 'ยังไม่พบ';
