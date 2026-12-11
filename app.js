@@ -13,16 +13,16 @@ const demoMode = new URLSearchParams(location.search).has('demo');
 // เก็บสถานะการ์ดแยกกัน ทำให้ส่องใบไหนก่อนก็ได้
 const state = { catSeen: false, itemSeen: false, bearSeen: false };
 let powered = false;
+let shaking = false;
 
 function shouldPowerCat() {
-  return state.catSeen && (state.itemSeen || state.bearSeen);
+  return state.catSeen && state.itemSeen;
 }
 
 function render() {
   // หน้าเดโม (?demo) ใช้เงื่อนไขที่เตรียมไว้ URL ปกติเรียก shouldPowerCat() ที่นิสิตเติม
-  const nextPowered = demoMode
-    ? state.catSeen && (state.itemSeen || state.bearSeen)
-    : shouldPowerCat();
+  const nextPowered = demoMode ? state.catSeen && state.itemSeen : shouldPowerCat();
+  const nextShaking = !nextPowered && state.catSeen && state.bearSeen;
   catStatus.textContent = state.catSeen ? 'พบแล้ว' : 'ยังไม่พบ';
   itemStatus.textContent = state.itemSeen ? 'พบแล้ว' : 'ยังไม่พบ';
   bearStatus.textContent = state.bearSeen ? 'พบแล้ว' : 'ยังไม่พบ';
@@ -43,8 +43,23 @@ function render() {
     }
   }
 
+  if (nextShaking !== shaking) {
+    shaking = nextShaking;
+    if (shaking) {
+      catMotion.setAttribute('animation__shake', {
+        property: 'rotation', from: '0 0 -8', to: '0 0 8',
+        dur: 100, dir: 'alternate', loop: true, easing: 'linear'
+      });
+    } else {
+      catMotion.removeAttribute('animation__shake');
+      catMotion.setAttribute('rotation', '0 0 0');
+    }
+  }
+
   if (powered) {
     message.textContent = 'แมวได้พลังแล้ว!';
+  } else if (shaking) {
+    message.textContent = 'แมวเจอหมีแล้วกำลังสั่น!';
   } else if (state.bearSeen) {
     message.textContent = 'พบการ์ดหมีแล้ว · โมเดลปีกแสดงอยู่';
   } else if (state.catSeen && state.itemSeen) {
