@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>แมว AR กับการ์ดไอเท็ม</title>
+  <title>แมวและหมี AR กับการ์ดไอเท็ม</title>
   <!-- โหลดตามลำดับ A-Frame สร้างฉาก 3D, MindAR ติดตามภาพ และ aframe-extras เล่นคลิปใน GLB -->
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
@@ -20,22 +20,23 @@
 </head>
 <body>
   <header class="hud">
-    <h1>แมว AR กับการ์ดไอเท็ม</h1>
+    <h1>แมวและหมี AR กับการ์ดไอเท็ม</h1>
     <!-- app.js ใช้ id ทั้งสามด้านล่างเพื่ออัปเดตสถานะการ์ดและข้อความบนจอ -->
     <p>แมว <b id="cat-status">ยังไม่พบ</b> · ไอเท็ม <b id="item-status">ยังไม่พบ</b></p>
+    <p>หมี <b id="bear-status">ยังไม่พบ</b></p>
     <p id="message" role="status" aria-live="polite">กำลังเปิดกล้อง…</p>
-    <p><a href="bear.html">ทดลอง AR หมีติดปีก</a></p>
+    <p><a href="cards.html">ดูการ์ดเป้าหมาย</a></p>
   </header>
 
-  <!-- imageTargetSrc ชี้ไปที่ไฟล์ .mind ที่คอมไพล์ภาพทั้งสองใบไว้ด้วยกัน
-       maxTrack: 2 ให้ MindAR ติดตามสองใบพร้อมกันได้ ส่วนเงื่อนไขให้พลังอยู่ใน app.js -->
-  <a-scene mindar-image="imageTargetSrc: assets/cat-and-item.mind; maxTrack: 2"
+  <!-- targetIndex 0, 1, 2 คือการ์ดแมว ปลา และหมีตามลำดับในไฟล์ .mind -->
+  <a-scene mindar-image="imageTargetSrc: assets/baer.mind; maxTrack: 3"
            color-space="sRGB" renderer="colorManagement: true"
            vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
-    <!-- เตรียมโมเดลแมวและปลาให้ a-gltf-model เรียกใช้ -->
-    <a-assets>
+    <!-- เตรียมโมเดลที่ใช้กับการ์ดทั้งสามใบ -->
+    <a-assets timeout="60000">
       <a-asset-item id="cat-model" src="assets/cute-cat.glb"></a-asset-item>
       <a-asset-item id="fish-model" src="assets/tuna.glb"></a-asset-item>
+      <a-asset-item id="wings-model" src="assets/wings.glb"></a-asset-item>
     </a-assets>
     <!-- ปิด look-controls เพื่อให้มุมมอง AR อิงกล้องและการติดตามภาพ -->
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
@@ -62,6 +63,11 @@
          app.js ฟังเหตุการณ์ของการ์ดใบนี้ผ่าน id="item-target" -->
     <a-entity id="item-target" mindar-image-target="targetIndex: 1">
       <a-gltf-model src="#fish-model" position="-0.15 0 0.08" scale="0.5 0.5 0.5"></a-gltf-model>
+    </a-entity>
+
+    <!-- targetIndex: 2 คือภาพการ์ดหมี -->
+    <a-entity id="bear-target" mindar-image-target="targetIndex: 2">
+      <a-gltf-model src="#wings-model" position="0 0.1 0.15" scale="0.6 0.6 0.6"></a-gltf-model>
     </a-entity>
   </a-scene>
   <!-- โหลดหลังประกาศองค์ประกอบทั้งหมด app.js จึงหา id ได้และเชื่อมเหตุการณ์กับเงื่อนไข TODO -->
