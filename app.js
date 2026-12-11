@@ -15,12 +15,14 @@ const state = { catSeen: false, itemSeen: false, bearSeen: false };
 let powered = false;
 
 function shouldPowerCat() {
-  return state.catSeen && state.itemSeen;
+  return state.catSeen && (state.itemSeen || state.bearSeen);
 }
 
 function render() {
   // หน้าเดโม (?demo) ใช้เงื่อนไขที่เตรียมไว้ URL ปกติเรียก shouldPowerCat() ที่นิสิตเติม
-  const nextPowered = demoMode ? state.catSeen && state.itemSeen : shouldPowerCat();
+  const nextPowered = demoMode
+    ? state.catSeen && (state.itemSeen || state.bearSeen)
+    : shouldPowerCat();
   catStatus.textContent = state.catSeen ? 'พบแล้ว' : 'ยังไม่พบ';
   itemStatus.textContent = state.itemSeen ? 'พบแล้ว' : 'ยังไม่พบ';
   bearStatus.textContent = state.bearSeen ? 'พบแล้ว' : 'ยังไม่พบ';
@@ -58,7 +60,7 @@ function render() {
 
 // key ระบุว่าจะอัปเดต catSeen หรือ itemSeen ตามการ์ดที่ส่งเข้ามา
 function watchTarget(target, key) {
-  // พบการ์ดใบนี้ ให้ตั้งสถานะเป็น true แล้วตรวจเงื่อนไขทั้งคู่อีกครั้ง
+  // พบการ์ดใบนี้ ให้ตั้งสถานะเป็น true แล้วตรวจเงื่อนไขพลังอีกครั้ง
   target.addEventListener('targetFound', () => {
     state[key] = true;
     render();
